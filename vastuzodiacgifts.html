@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Презентация: Зажигаем Волшебство 2027</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+
+    body {
+        margin: 0;
+        padding: 40px;
+        background-color: #1a1a1a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Контейнер слайда 16:9 */
+    .slide {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        background-color: #f8f5f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 80px;
+        box-sizing: border-box;
+        color: #2c2c2c;
+    }
+
+    /* Абстрактные фоны-градиенты (можно заменить на фото) */
+    .bg-1 { background: linear-gradient(135deg, #1e3c2c 0%, #3b5e4b 100%); color: #f8f5f0; }
+    .bg-2 { background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%); color: #fff; }
+    .bg-3 { background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); }
+    .bg-4 { background: linear-gradient(135deg, #e6dada 0%, #274046 100%); color: #fff; }
+    .bg-5 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+    .bg-6 { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+    .bg-7 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+    .bg-8 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+    .bg-9 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+    .bg-10 { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); }
+    .bg-11 { background: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%); }
+    .bg-12 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .bg-13 { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); }
+    .bg-14 { background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%); }
+    .bg-15 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: #fff; }
+    .bg-16 { background: linear-gradient(135deg, #1e3c2c 0%, #4e6e5d 100%); color: #f8f5f0; }
+
+    /* Типографика */
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 64px;
+        line-height: 1.1;
+        margin: 0 0 20px 0;
+        letter-spacing: -1px;
+    }
+    
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        margin: 0 0 15px 0;
+        color: #b8860b; /* Золотистый */
+    }
+
+    .bg-1 h2, .bg-2 h2, .bg-4 h2, .bg-16 h2 { color: #f5d76e; }
+
+    .subtitle {
+        font-size: 24px;
+        font-weight: 300;
+        margin-bottom: 40px;
+        opacity: 0.8;
+    }
+
+    .author {
+        font-size: 18px;
+        font-style: italic;
+        opacity: 0.7;
+        margin-top: auto;
+    }
+
+    /* Контент */
+    p {
+        font-size: 22px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .quote {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-style: italic;
+        border-left: 4px solid #b8860b;
+        padding-left: 20px;
+        margin: 20px 0;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    li {
+        font-size: 20px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    li::before {
+        content: "•";
+        color: #b8860b;
+        font-size: 24px;
+        margin-right: 15px;
+        line-height: 1;
+    }
+
+    .highlight {
+        color: #b8860b;
+        font-weight: 600;
+    }
+    
+    .bg-1 .highlight, .bg-2 .highlight, .bg-4 .highlight, .bg-16 .highlight { color: #f5d76e; }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    /* Псевдо-фоновые картинки для демонстрации */
+    .slide-image {
+        position: absolute;
+        top: 0; right: 0; bottom: 0; left: 0;
+        opacity: 0.15;
+        background-size: cover;
+        background-position: center;
+        z-index: 0;
+    }
+    .content-wrapper {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- СЛАЙД 1 -->
+<div class="slide bg-1">
+    <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1280&q=80');"></div>
+    <div class="content-wrapper" style="justify-content: center; align-items: center; text-align: center;">
+        <h1>ЗАЖИГАЕМ<br>ВОЛШЕБСТВО ✨</h1>
+        <div class="subtitle">Чудеса под ёлкой, подарки и новогодние ритуалы 2027</div>
+        <div class="author" style="margin-top: 40px;">Автор: Надежда Трубочкина, Академия Рами</div>
+    </div>
+</div>
+
+<!-- СЛАЙД 2 -->
+<div class="slide bg-2">
+    <div class="content-wrapper">
+        <h2>ЁЛКА ПО ВАСТУ: ГДЕ СТАВИТЬ?</h2>
+        <p>Форма ели (конус/пирамида) отсекает негатив в зонах оттока энергии.</p>
+        <div class="grid-2" style="margin-top: 20px;">
+            <div>
+                <p class="highlight">✅ Куда ставить:</p>
+                <ul>
+                    <li>Юг</li>
+                    <li>Юго-Запад</li>
+                    <li>Юго-Восток</li>
+                    <li>Запад</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic; font-size: 16px;">*(На Северо-Западе — только искусственная, серебристая).*</p>
+            </div>
+            <div>
+                <p class="highlight">❌ Где НЕ ставить:</p>
+                <ul>
+                    <li>Север</li>
+                    <li>Северо-Восток</li>
+                    <li>Восток</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 16px;">Это зоны притока, ель их перекроет. Здесь лучше использовать новогодний декор.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- СЛАЙД 3 -->
+<div class="slide bg-3">
+    <div class="content-wrapper">
+        <h2 style="color: #d35400;">КУХНЯ — МЕСТО ТВОРЕНИЯ ВОЛШЕБСТВА</h2>
+        <p>🔥 За кухню отвечает Марс. Идеальное положение: <span class="highlight" style="color: #d35400;">Юго-Восток</span>.</p>
+        <p style="margin-top: 30px; font-weight: 600;">Ритуал хозяйки:</p>
+        <ul>
+            <li>Готовим в чистой одежде и с хорошим настроением.</li>
+            <li>Перемешиваем еду с молитвами или наговорами (шепотками).</li>
+            <li>Закладываем намерение на Новый Год!</li>
+            <li>Заряжаем еду энергией здоровья и процветания.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 4 -->
+<div class="slide bg-4">
+    <div class="content-wrapper">
+        <h2>КАК ВЫБРАТЬ ИДЕАЛЬНЫЙ ПОДАРОК?</h2>
+        <p>Планируем покупку <span class="highlight">минимум за месяц</span>!</p>
+        <p style="margin-top: 30px; font-weight: 600;">Васту-ритуал:</p>
+        <ol style="font-size: 20px; line-height: 1.6; padding-left: 20px;">
+            <li style="margin-bottom: 15px;">Опишите проблему: «Покупка подарка [Имя] на Новый год».</li>
+            <li style="margin-bottom: 15px;">Опишите человека: его качества, что он любит, как относится к подаркам.</li>
+            <li>Положите записку в <span class="highlight">Северо-Западный сектор</span> дома.</li>
+        </ol>
+        <p style="margin-top: 30px; font-style: italic; opacity: 0.8;">*Вселенная подскажет верное решение!*</p>
+    </div>
+</div>
+
+<!-- СЛАЙД 5 (ОВЕН) -->
+<div class="slide bg-5">
+    <div class="content-wrapper">
+        <h2 style="color: #c0392b;">ОВЕН ♈</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #c0392b;">Ресурс — вода и уют дома</p>
+        <p>Овны отдыхают и замедляются в воде. Им важно создавать уют для семьи и гостей.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Набор «Домашний СПА» (халат, полотенце, шапочка).</li>
+            <li>Мягкое банное полотенце из плотного хлопка.</li>
+            <li>Аромадиффузор с маслами (лаванда, ваниль, кедр).</li>
+            <li>Набор для приёма гостей: льняная скатерть и сервировочные кольца.</li>
+            <li>Банный халат премиум-класса с именной вышивкой.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 6 (ТЕЛЕЦ) -->
+<div class="slide bg-6">
+    <div class="content-wrapper">
+        <h2 style="color: #2980b9;">ТЕЛЕЦ ♉</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #2980b9;">Эстетика, качество и запасы</p>
+        <p>Тельцы не терпят вещей б/у. Им нужно только самое лучшее, изысканное и новое.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Набор для творчества в премиальном деревянном кейсе.</li>
+            <li>Стильный электрический мини-холодильник.</li>
+            <li>Сервиз из тонкого костяного фарфора.</li>
+            <li>Эргономичное кресло для творческого уголка.</li>
+            <li>Графический планшет с экраном для цифрового творчества.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 7 (БЛИЗНЕЦЫ) -->
+<div class="slide bg-7">
+    <div class="content-wrapper">
+        <h2 style="color: #d35400;">БЛИЗНЕЦЫ ♊</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #d35400;">Порядок, системы и воздух</p>
+        <p>Близнецы любят упорядочивать всё и вся. Им критически важен свежий воздух и место для чтения.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Компактный письменный стол с продуманной системой хранения.</li>
+            <li>Настольная лампа с регулируемой цветовой температурой.</li>
+            <li>Набор стильных органайзеров для гардероба.</li>
+            <li>Компактный очиститель воздуха с HEPA-фильтром.</li>
+            <li>Электронная книга с экраном E Ink и подсветкой.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 8 (РАК) -->
+<div class="slide bg-8">
+    <div class="content-wrapper">
+        <h2 style="color: #8e44ad;">РАК ♋</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #8e44ad;">Ароматы, забота и уединение</p>
+        <p>В доме Рака должно пахнуть выпечкой и свежестью. Им важно место для уединения и творчества.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Аромадиффузор с комплектом эфирных масел.</li>
+            <li>Увлажнитель воздуха с функцией ароматизации и ночным режимом.</li>
+            <li>Набор для мини-пекарни (формы, силиконовый коврик, книга рецептов).</li>
+            <li>Кресло-кокон с мягким пледом из альпаки.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 9 (ЛЕВ) -->
+<div class="slide bg-9">
+    <div class="content-wrapper">
+        <h2 style="color: #c0392b;">ЛЕВ ♌</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #c0392b;">Роскошь, тайны и спальня</p>
+        <p>Спальня для Льва — место уединения, где он может быть самим собой. Лев любит всё скрытное и статусное.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Комплект постельного белья из премиального сатина в глубоких оттенках.</li>
+            <li>Компактный настенный сейф с электронным замком.</li>
+            <li>Настольная лампа-ночник в стиле «арт-деко».</li>
+            <li>Кресло-релакс с обивкой из велюра в акцентном цвете.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 10 (ДЕВА) -->
+<div class="slide bg-10">
+    <div class="content-wrapper">
+        <h2 style="color: #27ae60;">ДЕВА ♍</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #27ae60;">Трансформация и вдохновение</p>
+        <p>Деву вдохновляет всё, к чему она приложила руку. Перестановка, новые акценты и порядок — её всё.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Комплект декоративных подушек с акцентной стёжкой.</li>
+            <li>Настольная витрина с LED-подсветкой для мини-коллекции.</li>
+            <li>Компактный органайзер-лоток для рабочего стола.</li>
+            <li>Римские шторы с электроприводом для трансформации пространства.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 11 (ВЕСЫ) -->
+<div class="slide bg-11">
+    <div class="content-wrapper">
+        <h2 style="color: #34495e;">ВЕСЫ ♎</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #34495e;">История, сдержанность и традиции</p>
+        <p>Весы ценят эмоционально значимые вещи, антиквариат и порядок в стиле «Dark Academia».</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Солидный фотоальбом или фотокнига ушедшего года.</li>
+            <li>Винтажная брошь или подвеска (серебро, эмаль).</li>
+            <li>Книга-альбом по искусству или архитектуре в твёрдом переплёте.</li>
+            <li>Настольная лампа из латуни в сатурианском стиле.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 12 (СКОРПИОН) -->
+<div class="slide bg-12">
+    <div class="content-wrapper">
+        <h2 style="color: #1a5276;">СКОРПИОН ♏</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #1a5276;">Мода, насмотренность и детали</p>
+        <p>Скорпионы — модники. Они вдохновляются выставками и журналами, сочетая смелость с минимализмом.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Увесистая глянцевая книга про моду или дизайн.</li>
+            <li>Модная ваза для «дофаминового интерьера».</li>
+            <li>Скетчбук в твёрдом переплёте с набором линеров.</li>
+            <li>Умная метеостанция с минималистичным дисплеем.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 13 (СТРЕЛЕЦ) -->
+<div class="slide bg-13">
+    <div class="content-wrapper">
+        <h2 style="color: #6c3483;">СТРЕЛЕЦ ♐</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #6c3483;">Живое пространство и уют</p>
+        <p>Стрельцы создают настроение текстилем и любят разводить растения. Их дом должен быть легким и функциональным.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Набор стильных кашпо для создания мини-композиции.</li>
+            <li>Плед-трансформер (плед + пончо + накидка).</li>
+            <li>Набор для мобильного зонирования (текстильные перегородки).</li>
+            <li>Складной многофункциональный модуль мебели.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 14 (КОЗЕРОГ) -->
+<div class="slide bg-14">
+    <div class="content-wrapper">
+        <h2 style="color: #7f8c8d;">КОЗЕРОГ ♑</h2>
+        <p style="font-weight: 600; font-size: 24px; color: #7f8c8d;">Движение, спорт и труд</p>
+        <p>Козерогу нужно постоянно куда-то девать энергию. Спорт, ремонт, дача — его стихия.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Абонемент в зал с функциональной нагрузкой или единоборствами.</li>
+            <li>Набор для мелкого ремонта (мультитул, органайзер для крепежа).</li>
+            <li>Сертификат на благоустройство дачного участка.</li>
+            <li>Компактный складной тренажёр для дома.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 15 (ВОДОЛЕЙ) -->
+<div class="slide bg-15">
+    <div class="content-wrapper">
+        <h2>ВОДОЛЕЙ ♒</h2>
+        <p style="font-weight: 600; font-size: 24px;">Сладкие запасы и творчество</p>
+        <p>Водолеи любят сладости, основательные вещи и всё, что связано с эстетикой и вдохновением.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Набор премиальных сладостей в стильной упаковке.</li>
+            <li>Сертификат на творческий мастер-класс (керамика, флористика, каллиграфия).</li>
+            <li>Набор «Домашний запас» (стильные герметичные контейнеры).</li>
+            <li>Сертификат на основательную мебель из массива дерева.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- СЛАЙД 16 (РЫБЫ) -->
+<div class="slide bg-16">
+    <div class="content-wrapper">
+        <h2>РЫБЫ ♓</h2>
+        <p style="font-weight: 600; font-size: 24px;">Семья, комфорт и осознанность</p>
+        <p>Рыбам важно общение, но они часто витают в облаках. Им нужны подарки для заземления и комфорта.</p>
+        <p style="margin-top: 25px; font-weight: 600;">🎁 Идеи подарков:</p>
+        <ul>
+            <li>Домашний кинопроектор для семейных просмотров.</li>
+            <li>Сертификат на день в загородном отеле с панорамными окнами и СПА.</li>
+            <li>Набор для осознанных практик (подушка для медитации, дневник).</li>
+            <li>Панорамный бинокль или телескоп для созерцания.</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
