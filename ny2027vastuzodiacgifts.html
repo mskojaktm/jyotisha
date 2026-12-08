@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зажигаем Волшебство 2027 - Предпросмотр</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
+
+    body {
+        margin: 0;
+        padding: 40px;
+        background-color: #e0e0e0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        font-family: 'Montserrat', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Контейнер слайда 16:9 */
+    .slide {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        background-color: #f4f1eb;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        display: flex;
+        box-sizing: border-box;
+        color: #1a1a1a;
+    }
+
+    /* --- СЛАЙД 1 --- */
+    .slide-1 {
+        background: url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1280&q=80') center/cover no-repeat;
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+    }
+    .slide-1::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1;
+    }
+    .slide-1 .content {
+        position: relative;
+        z-index: 2;
+    }
+    .logo-text {
+        font-size: 16px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: #d4af37;
+    }
+    .slide-1 h1 {
+        font-size: 72px;
+        font-weight: 800;
+        margin: 0 0 15px 0;
+        line-height: 1.1;
+        text-transform: uppercase;
+    }
+    .slide-1 p {
+        font-size: 22px;
+        font-weight: 300;
+        margin: 0 0 40px 0;
+    }
+    .slide-1 .author {
+        font-size: 18px;
+        font-weight: 400;
+    }
+
+    /* --- ОБЩИЕ СТИЛИ ДЛЯ ТЕКСТА --- */
+    .text-column {
+        width: 45%;
+        padding: 60px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .image-column {
+        width: 55%;
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: center;
+        justify-content: center;
+        padding: 20px;
+        box-sizing: border-box;
+        gap: 10px;
+    }
+
+    h2 {
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0 0 20px 0;
+        text-transform: uppercase;
+    }
+    .highlight-bg {
+        background-color: #dcd7cf;
+        display: inline-block;
+        padding: 0 10px;
+    }
+    p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+        font-weight: 400;
+    }
+    .quote {
+        font-size: 16px;
+        margin-bottom: 15px;
+        font-style: italic;
+    }
+    .author-name {
+        font-weight: 600;
+        font-size: 16px;
+        margin-top: 20px;
+    }
+    .author-title {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 20px;
+    }
+    .bullet-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 0 0;
+    }
+    .bullet-list li {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 25px;
+    }
+    .bullet-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #d4af37;
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    /* --- СЛАЙД 2 --- */
+    .slide-2 .image-column {
+        width: 50%;
+    }
+    .slide-2 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* --- СЛАЙДЫ 3, 4, 5 (КОЛЛАЖИ) --- */
+    .slide-3 .image-column, .slide-4 .image-column, .slide-5 .image-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 15px;
+        padding: 40px;
+    }
+    .slide-3 img, .slide-4 img, .slide-5 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    /* --- СЛАЙДЫ 6-11 (ОДНА БОЛЬШАЯ КАРТИНКА) --- */
+    .slide-large .text-column {
+        width: 40%;
+        padding: 70px;
+    }
+    .slide-large .image-column {
+        width: 60%;
+        padding: 0;
+    }
+    .slide-large .image-column img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .slide-large .ram-logo {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: #d4af37;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .slide-large h2 {
+        font-size: 42px;
+        margin-bottom: 30px;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- СЛАЙД 1 -->
+<div class="slide slide-1">
+    <div class="content">
+        <div class="logo-text">RAMI ACADEMY</div>
+        <h1>ЗАЖИГАЕМ<br>ВОЛШЕБСТВО</h1>
+        <p>чедеса под ёлкой, подарки и новогодние ритуалы 2027</p>
+        <div class="author">Надежда Трубочкина</div>
+    </div>
+</div>
+
+<!-- СЛАЙД 2 -->
+<div class="slide slide-2">
+    <div class="text-column">
+        <h2>Купили подарки?</h2>
+        <p>Напишите, пожалуйста, из какого вы города? Были на вебинаре в прошлом году?</p>
+        <div class="author-name" style="margin-top: auto;">Надежда Трубочкина</div>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Портрет">
+    </div>
+</div>
+
+<!-- СЛАЙД 3 -->
+<div class="slide slide-3">
+    <div class="text-column">
+        <h2>ЁЛКА-ТО<br><span class="highlight-bg">не русская</span></h2>
+        <div class="quote">“Много в твоей жизни было ужас, что обычай рождественской ёлки не принадлежит к числу коренных русских обыкновений.”</div>
+        <div class="quote">“Ёлка в настоящее время так твердо привилась в русском обществе, что никому в голову не придет, что она не русская...”</div>
+        <div class="author-name">Василий Розанов</div>
+        <div class="author-title">философ 1906 г.</div>
+        <p style="font-size: 18px; margin-top: 20px;">Ель у древневосточных славян: священное, обрядовое, ритуальное дерево-оберег</p>
+    </div>
+    <div class="image-column">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Vasily_Rozanov.jpg/400px-Vasily_Rozanov.jpg" alt="Розанов">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Andrey_Shishkin._Eve_of_the_New_Year.jpg/400px-Andrey_Shishkin._Eve_of_the_New_Year.jpg" alt="Славяне">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg/400px-Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg" alt="Петр I">
+        <img src="https://images.unsplash.com/photo-1544541300-6d0739a2a01f?auto=format&fit=crop&w=400&q=80" alt="Щелкунчик">
+    </div>
+</div>
+
+<!-- СЛАЙД 4 -->
+<div class="slide slide-4">
+    <div class="text-column">
+        <h2>ЁЛКА-ТО<br><span class="highlight-bg">не русская</span></h2>
+        <p style="font-weight: 600; margin-bottom: 5px;">20 декабря 1699 г.</p>
+        <p>День новолетия перенесли с 1 сентября на 1 января</p>
+        <p style="font-weight: 600; margin-top: 20px; margin-bottom: 5px;">Сказки Гоффмана</p>
+        <p>“Щелкунчик”</p>
+        <p style="font-style: italic; margin-top: 20px;">“милая немецкая затея”</p>
+        <p style="font-style: italic;">“Все так уже привыкли к этому обычаю, что без ёлки святки - не святки, рождественские праздники - не праздники”</p>
+        <p style="font-weight: 600; margin-top: 20px;">1840-е годы</p>
+    </div>
+    <div class="image-column">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg/400px-Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg" alt="Петр I">
+        <img src="https://images.unsplash.com/photo-1544541300-6d0739a2a01f?auto=format&fit=crop&w=400&q=80" alt="Щелкунчик">
+        <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=400&q=80" alt="Снежная ель">
+        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=400&q=80" alt="Праздник">
+    </div>
+</div>
+
+<!-- СЛАЙД 5 -->
+<div class="slide slide-5">
+    <div class="text-column">
+        <h2>ЁЛКА-ТО<br><span class="highlight-bg">не русская</span></h2>
+        <p style="font-size: 22px; font-weight: 600; margin-bottom: 20px;">Ель обладает энергией Сатурна</p>
+        <p style="font-size: 22px; font-weight: 600; margin-bottom: 20px;">Васту - пирамидальная форма</p>
+        <p style="font-size: 18px;">пирамидальная форма для зон оттока: юго-восток, юг, юго-запад, запад</p>
+    </div>
+    <div class="image-column">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Vasily_Rozanov.jpg/400px-Vasily_Rozanov.jpg" alt="Розанов">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Andrey_Shishkin._Eve_of_the_New_Year.jpg/400px-Andrey_Shishkin._Eve_of_the_New_Year.jpg" alt="Славяне">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg/400px-Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg" alt="Петр I">
+        <img src="https://images.unsplash.com/photo-1544541300-6d0739a2a01f?auto=format&fit=crop&w=400&q=80" alt="Щелкунчик">
+    </div>
+</div>
+
+<!-- СЛАЙД 6 -->
+<div class="slide slide-large">
+    <div class="text-column">
+        <div class="ram-logo">RAMI ACADEMY</div>
+        <h2>Западный сектор</h2>
+        <ul class="bullet-list">
+            <li>Форма ели - конус</li>
+            <li>Отсекает негатив зон оттока</li>
+            <li>Ель подобна пирамидам</li>
+        </ul>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?auto=format&fit=crop&w=800&q=80" alt="Синяя ель">
+    </div>
+</div>
+
+<!-- СЛАЙД 7 -->
+<div class="slide slide-large">
+    <div class="text-column">
+        <div class="ram-logo">RAMI ACADEMY</div>
+        <h2>Южный сектор</h2>
+        <ul class="bullet-list">
+            <li>Форма ели - конус</li>
+            <li>Отсекает негатив зон оттока</li>
+            <li>Ель подобна пирамидам</li>
+        </ul>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=800&q=80" alt="Красная ель">
+    </div>
+</div>
+
+<!-- СЛАЙД 8 -->
+<div class="slide slide-large">
+    <div class="text-column">
+        <div class="ram-logo">RAMI ACADEMY</div>
+        <h2>Юго-западный сектор</h2>
+        <ul class="bullet-list">
+            <li>Форма ели - конус</li>
+            <li>Отсекает негатив зон оттока</li>
+            <li>Ель подобна пирамидам</li>
+        </ul>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Уютный дом">
+    </div>
+</div>
+
+<!-- СЛАЙД 9 -->
+<div class="slide slide-large">
+    <div class="text-column">
+        <div class="ram-logo">RAMI ACADEMY</div>
+        <h2>Юго-восточный сектор</h2>
+        <ul class="bullet-list">
+            <li>Форма ели - конус</li>
+            <li>Отсекает негатив зон оттока</li>
+            <li>Ель подобна пирамидам</li>
+        </ul>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=800&q=80" alt="Золотая ель">
+    </div>
+</div>
+
+<!-- СЛАЙД 10 -->
+<div class="slide slide-large">
+    <div class="text-column">
+        <div class="ram-logo">RAMI ACADEMY</div>
+        <h2>Северо-западный сектор</h2>
+        <ul class="bullet-list">
+            <li>Ель на северо-западе искусственная, серебристая</li>
+        </ul>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80" alt="Серебристая ель">
+    </div>
+</div>
+
+<!-- СЛАЙД 11 -->
+<div class="slide slide-large">
+    <div class="text-column">
+        <div class="ram-logo">RAMI ACADEMY</div>
+        <h2>Зоны притока</h2>
+        <ul class="bullet-list">
+            <li>На севере, северо-востоке и востоке ель не желательны</li>
+            <li>Можно использовать новогодние украшения</li>
+        </ul>
+    </div>
+    <div class="image-column">
+        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Новогодний декор">
+    </div>
+</div>
+
+</body>
+</html>
