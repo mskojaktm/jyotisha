@@ -3,379 +3,1202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Зажигаем Волшебство 2027 - Предпросмотр</title>
+<title>Зажигаем Волшебство — Чудеса под ёлкой, подарки и новогодние ритуалы 2027</title>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
-
-    body {
-        margin: 0;
-        padding: 40px;
-        background-color: #e0e0e0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 40px;
-        font-family: 'Montserrat', sans-serif;
-        -webkit-font-smoothing: antialiased;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #1a0f2e;
+    color: #2c1810;
+    line-height: 1.6;
+  }
+  
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .slide-content {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  
+  .slide-image {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+  }
+  
+  .slide-text {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .slide-number {
+    font-size: 14px;
+    color: #b8860b;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: 'Helvetica', sans-serif;
+  }
+  
+  h1 {
+    font-size: 42px;
+    color: #2c1810;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 32px;
+    color: #2c1810;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  
+  h3 {
+    font-size: 24px;
+    color: #8b4513;
+    margin: 20px 0 15px;
+  }
+  
+  p {
+    font-size: 18px;
+    color: #4a3525;
+    margin-bottom: 15px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  ul li {
+    font-size: 17px;
+    color: #4a3525;
+    padding: 10px 0 10px 30px;
+    position: relative;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.15);
+  }
+  
+  ul li:before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #b8860b;
+    font-size: 18px;
+  }
+  
+  .highlight {
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d5b7 100%);
+    padding: 20px 25px;
+    border-left: 4px solid #b8860b;
+    border-radius: 8px;
+    margin: 20px 0;
+  }
+  
+  .highlight p {
+    margin: 5px 0;
+    font-size: 17px;
+  }
+  
+  .zodiac-title {
+    font-size: 48px;
+    color: #8b4513;
+    margin-bottom: 10px;
+  }
+  
+  .zodiac-subtitle {
+    font-size: 20px;
+    color: #b8860b;
+    font-style: italic;
+    margin-bottom: 25px;
+  }
+  
+  .gift-list li {
+    padding: 15px 0 15px 30px;
+  }
+  
+  .gift-list li strong {
+    color: #2c1810;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .full-width {
+    grid-template-columns: 1fr;
+  }
+  
+  .full-width .slide-text {
+    padding: 80px 60px;
+    text-align: center;
+  }
+  
+  .full-width h1, .full-width h2 {
+    font-size: 56px;
+  }
+  
+  .full-width p {
+    font-size: 22px;
+    max-width: 800px;
+    margin: 20px auto;
+  }
+  
+  .hero-slide {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 50%, #1a0f2e 100%);
+    color: #f5e6d3;
+  }
+  
+  .hero-slide .slide-content {
+    background: transparent;
+    box-shadow: none;
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-slide .slide-text {
+    color: #f5e6d3;
+    text-align: center;
+    padding: 100px 40px;
+  }
+  
+  .hero-slide h1 {
+    color: #f5e6d3;
+    font-size: 72px;
+    margin-bottom: 30px;
+  }
+  
+  .hero-slide .subtitle {
+    font-size: 28px;
+    color: #d4af37;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  
+  .hero-slide .author {
+    font-size: 20px;
+    color: #b8860b;
+    margin-top: 40px;
+    letter-spacing: 2px;
+  }
+  
+  .vasta-slide {
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d5b7 100%);
+  }
+  
+  .kitchen-slide {
+    background: linear-gradient(135deg, #fff8e7 0%, #f5e6d3 100%);
+  }
+  
+  .zodiac-slide-aries { background: linear-gradient(135deg, #ffe4e1 0%, #f5e6d3 100%); }
+  .zodiac-slide-taurus { background: linear-gradient(135deg, #e8f5e9 0%, #f5e6d3 100%); }
+  .zodiac-slide-gemini { background: linear-gradient(135deg, #e3f2fd 0%, #f5e6d3 100%); }
+  .zodiac-slide-cancer { background: linear-gradient(135deg, #e0f7fa 0%, #f5e6d3 100%); }
+  .zodiac-slide-leo { background: linear-gradient(135deg, #fff3e0 0%, #f5e6d3 100%); }
+  .zodiac-slide-virgo { background: linear-gradient(135deg, #f3e5f5 0%, #f5e6d3 100%); }
+  .zodiac-slide-libra { background: linear-gradient(135deg, #fce4ec 0%, #f5e6d3 100%); }
+  .zodiac-slide-scorpio { background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%); color: #f5e6d3; }
+  .zodiac-slide-scorpio .slide-text { color: #f5e6d3; }
+  .zodiac-slide-scorpio h2, .zodiac-slide-scorpio h3 { color: #d4af37; }
+  .zodiac-slide-scorpio p, .zodiac-slide-scorpio li { color: #f5e6d3; }
+  .zodiac-slide-scorpio li { border-bottom-color: rgba(212, 175, 55, 0.3); }
+  .zodiac-slide-sagittarius { background: linear-gradient(135deg, #fff8e1 0%, #f5e6d3 100%); }
+  .zodiac-slide-capricorn { background: linear-gradient(135deg, #efebe9 0%, #f5e6d3 100%); }
+  .zodiac-slide-aquarius { background: linear-gradient(135deg, #e1f5fe 0%, #f5e6d3 100%); }
+  .zodiac-slide-pisces { background: linear-gradient(135deg, #e8eaf6 0%, #f5e6d3 100%); }
+  
+  .final-slide {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+  }
+  
+  .final-slide .slide-content {
+    background: transparent;
+    box-shadow: none;
+  }
+  
+  .final-slide .slide-text {
+    color: #f5e6d3;
+    text-align: center;
+  }
+  
+  .final-slide h1 {
+    color: #d4af37;
+    font-size: 64px;
+  }
+  
+  .final-slide p {
+    color: #f5e6d3;
+    font-size: 24px;
+  }
+  
+  .sparkle {
+    color: #d4af37;
+    font-size: 32px;
+    margin: 20px 0;
+  }
+  
+  .quote {
+    font-style: italic;
+    font-size: 20px;
+    color: #6b4423;
+    border-left: 3px solid #b8860b;
+    padding-left: 20px;
+    margin: 20px 0;
+  }
+  
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  
+  .two-col h3 {
+    margin-top: 0;
+  }
+  
+  .nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+  
+  .nav-dots a {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(184, 134, 11, 0.3);
+    display: block;
+    transition: all 0.3s;
+  }
+  
+  .nav-dots a:hover {
+    background: #b8860b;
+    transform: scale(1.3);
+  }
+  
+  @media (max-width: 768px) {
+    .slide-content {
+      grid-template-columns: 1fr;
     }
-
-    /* Контейнер слайда 16:9 */
-    .slide {
-        width: 1280px;
-        height: 720px;
-        position: relative;
-        background-color: #f4f1eb;
-        overflow: hidden;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-        display: flex;
-        box-sizing: border-box;
-        color: #1a1a1a;
+    .slide-image {
+      min-height: 300px;
     }
-
-    /* --- СЛАЙД 1 --- */
-    .slide-1 {
-        background: url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1280&q=80') center/cover no-repeat;
-        color: #fff;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
+    .slide-text {
+      padding: 30px;
     }
-    .slide-1::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(0,0,0,0.4);
-        z-index: 1;
-    }
-    .slide-1 .content {
-        position: relative;
-        z-index: 2;
-    }
-    .logo-text {
-        font-size: 16px;
-        letter-spacing: 4px;
-        text-transform: uppercase;
-        margin-bottom: 20px;
-        font-weight: 600;
-        color: #d4af37;
-    }
-    .slide-1 h1 {
-        font-size: 72px;
-        font-weight: 800;
-        margin: 0 0 15px 0;
-        line-height: 1.1;
-        text-transform: uppercase;
-    }
-    .slide-1 p {
-        font-size: 22px;
-        font-weight: 300;
-        margin: 0 0 40px 0;
-    }
-    .slide-1 .author {
-        font-size: 18px;
-        font-weight: 400;
-    }
-
-    /* --- ОБЩИЕ СТИЛИ ДЛЯ ТЕКСТА --- */
-    .text-column {
-        width: 45%;
-        padding: 60px;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    .image-column {
-        width: 55%;
-        position: relative;
-        display: flex;
-        flex-wrap: wrap;
-        align-content: center;
-        justify-content: center;
-        padding: 20px;
-        box-sizing: border-box;
-        gap: 10px;
-    }
-
-    h2 {
-        font-size: 48px;
-        font-weight: 800;
-        line-height: 1.1;
-        margin: 0 0 20px 0;
-        text-transform: uppercase;
-    }
-    .highlight-bg {
-        background-color: #dcd7cf;
-        display: inline-block;
-        padding: 0 10px;
-    }
-    p {
-        font-size: 16px;
-        line-height: 1.5;
-        margin-bottom: 15px;
-        font-weight: 400;
-    }
-    .quote {
-        font-size: 16px;
-        margin-bottom: 15px;
-        font-style: italic;
-    }
-    .author-name {
-        font-weight: 600;
-        font-size: 16px;
-        margin-top: 20px;
-    }
-    .author-title {
-        font-size: 14px;
-        color: #555;
-        margin-bottom: 20px;
-    }
-    .bullet-list {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0 0 0;
-    }
-    .bullet-list li {
-        font-size: 20px;
-        font-weight: 600;
-        margin-bottom: 15px;
-        position: relative;
-        padding-left: 25px;
-    }
-    .bullet-list li::before {
-        content: "•";
-        position: absolute;
-        left: 0;
-        color: #d4af37;
-        font-size: 24px;
-        line-height: 1;
-    }
-
-    /* --- СЛАЙД 2 --- */
-    .slide-2 .image-column {
-        width: 50%;
-    }
-    .slide-2 img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    /* --- СЛАЙДЫ 3, 4, 5 (КОЛЛАЖИ) --- */
-    .slide-3 .image-column, .slide-4 .image-column, .slide-5 .image-column {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr 1fr;
-        gap: 15px;
-        padding: 40px;
-    }
-    .slide-3 img, .slide-4 img, .slide-5 img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 4px;
-    }
-
-    /* --- СЛАЙДЫ 6-11 (ОДНА БОЛЬШАЯ КАРТИНКА) --- */
-    .slide-large .text-column {
-        width: 40%;
-        padding: 70px;
-    }
-    .slide-large .image-column {
-        width: 60%;
-        padding: 0;
-    }
-    .slide-large .image-column img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    .slide-large .ram-logo {
-        font-size: 12px;
-        letter-spacing: 3px;
-        color: #d4af37;
-        font-weight: 600;
-        margin-bottom: 20px;
-        text-transform: uppercase;
-    }
-    .slide-large h2 {
-        font-size: 42px;
-        margin-bottom: 30px;
-    }
-
+    h1 { font-size: 32px; }
+    h2 { font-size: 26px; }
+    .hero-slide h1 { font-size: 48px; }
+    .full-width h1, .full-width h2 { font-size: 36px; }
+  }
 </style>
 </head>
 <body>
 
-<!-- СЛАЙД 1 -->
-<div class="slide slide-1">
-    <div class="content">
-        <div class="logo-text">RAMI ACADEMY</div>
-        <h1>ЗАЖИГАЕМ<br>ВОЛШЕБСТВО</h1>
-        <p>чедеса под ёлкой, подарки и новогодние ритуалы 2027</p>
-        <div class="author">Надежда Трубочкина</div>
+<!-- Слайд 1: Западный сектор -->
+<section class="slide vasta-slide" id="slide1">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=800" alt="Ёлка в западном секторе" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 01 · Ёлка по Васту</div>
+      <h2>Западный сектор</h2>
+      <div class="highlight">
+        <p><strong>Форма ели — конус</strong></p>
+        <p>Отсекает негатив зон оттока</p>
+        <p>Ель подобна пирамидам</p>
+      </div>
+      <p>Западный сектор — одна из зон оттока энергии. Пирамидальная форма ёлки гармонично вписывается в это пространство, создавая защитный контур.</p>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- СЛАЙД 2 -->
-<div class="slide slide-2">
-    <div class="text-column">
-        <h2>Купили подарки?</h2>
-        <p>Напишите, пожалуйста, из какого вы города? Были на вебинаре в прошлом году?</p>
-        <div class="author-name" style="margin-top: auto;">Надежда Трубочкина</div>
+<!-- Слайд 2: Южный сектор -->
+<section class="slide vasta-slide" id="slide2">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 02 · Ёлка по Васту</div>
+      <h2>Южный сектор</h2>
+      <div class="highlight">
+        <p><strong>Форма ели — конус</strong></p>
+        <p>Отсекает негатив зон оттока</p>
+        <p>Ель подобна пирамидам</p>
+      </div>
+      <p>Юг — традиционное место для новогодней ёлки. Конусообразная форма усиливает защитные свойства и создаёт ощущение праздника.</p>
     </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Портрет">
-    </div>
-</div>
+    <img src="https://images.unsplash.com/photo-1512474932049-782abb8be2e9?w=800" alt="Ёлка в южном секторе" class="slide-image">
+  </div>
+</section>
 
-<!-- СЛАЙД 3 -->
-<div class="slide slide-3">
-    <div class="text-column">
-        <h2>ЁЛКА-ТО<br><span class="highlight-bg">не русская</span></h2>
-        <div class="quote">“Много в твоей жизни было ужас, что обычай рождественской ёлки не принадлежит к числу коренных русских обыкновений.”</div>
-        <div class="quote">“Ёлка в настоящее время так твердо привилась в русском обществе, что никому в голову не придет, что она не русская...”</div>
-        <div class="author-name">Василий Розанов</div>
-        <div class="author-title">философ 1906 г.</div>
-        <p style="font-size: 18px; margin-top: 20px;">Ель у древневосточных славян: священное, обрядовое, ритуальное дерево-оберег</p>
+<!-- Слайд 3: Юго-западный сектор -->
+<section class="slide vasta-slide" id="slide3">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=800" alt="Ёлка в юго-западном секторе" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 03 · Ёлка по Васту</div>
+      <h2>Юго-западный сектор</h2>
+      <div class="highlight">
+        <p><strong>Форма ели — конус</strong></p>
+        <p>Отсекает негатив зон оттока</p>
+        <p>Ель подобна пирамидам</p>
+      </div>
+      <p>Юго-запад — зона стабильности и отношений. Ёлка здесь укрепляет семейные связи и создаёт атмосферу уюта.</p>
     </div>
-    <div class="image-column">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Vasily_Rozanov.jpg/400px-Vasily_Rozanov.jpg" alt="Розанов">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Andrey_Shishkin._Eve_of_the_New_Year.jpg/400px-Andrey_Shishkin._Eve_of_the_New_Year.jpg" alt="Славяне">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg/400px-Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg" alt="Петр I">
-        <img src="https://images.unsplash.com/photo-1544541300-6d0739a2a01f?auto=format&fit=crop&w=400&q=80" alt="Щелкунчик">
-    </div>
-</div>
+  </div>
+</section>
 
-<!-- СЛАЙД 4 -->
-<div class="slide slide-4">
-    <div class="text-column">
-        <h2>ЁЛКА-ТО<br><span class="highlight-bg">не русская</span></h2>
-        <p style="font-weight: 600; margin-bottom: 5px;">20 декабря 1699 г.</p>
-        <p>День новолетия перенесли с 1 сентября на 1 января</p>
-        <p style="font-weight: 600; margin-top: 20px; margin-bottom: 5px;">Сказки Гоффмана</p>
-        <p>“Щелкунчик”</p>
-        <p style="font-style: italic; margin-top: 20px;">“милая немецкая затея”</p>
-        <p style="font-style: italic;">“Все так уже привыкли к этому обычаю, что без ёлки святки - не святки, рождественские праздники - не праздники”</p>
-        <p style="font-weight: 600; margin-top: 20px;">1840-е годы</p>
+<!-- Слайд 4: Юго-восточный сектор -->
+<section class="slide vasta-slide" id="slide4">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 04 · Ёлка по Васту</div>
+      <h2>Юго-восточный сектор</h2>
+      <div class="highlight">
+        <p><strong>Форма ели — конус</strong></p>
+        <p>Отсекает негатив зон оттока</p>
+        <p>Ель подобна пирамидам</p>
+      </div>
+      <p>Юго-восток — зона огня и трансформации. Ёлка в этом секторе помогает направлять энергию в созидательное русло.</p>
     </div>
-    <div class="image-column">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg/400px-Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg" alt="Петр I">
-        <img src="https://images.unsplash.com/photo-1544541300-6d0739a2a01f?auto=format&fit=crop&w=400&q=80" alt="Щелкунчик">
-        <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=400&q=80" alt="Снежная ель">
-        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=400&q=80" alt="Праздник">
-    </div>
-</div>
+    <img src="https://images.unsplash.com/photo-1482355343270-5803c6130864?w=800" alt="Ёлка в юго-восточном секторе" class="slide-image">
+  </div>
+</section>
 
-<!-- СЛАЙД 5 -->
-<div class="slide slide-5">
-    <div class="text-column">
-        <h2>ЁЛКА-ТО<br><span class="highlight-bg">не русская</span></h2>
-        <p style="font-size: 22px; font-weight: 600; margin-bottom: 20px;">Ель обладает энергией Сатурна</p>
-        <p style="font-size: 22px; font-weight: 600; margin-bottom: 20px;">Васту - пирамидальная форма</p>
-        <p style="font-size: 18px;">пирамидальная форма для зон оттока: юго-восток, юг, юго-запад, запад</p>
+<!-- Слайд 5: Северо-западный сектор -->
+<section class="slide vasta-slide" id="slide5">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1543258103-a62bdc069433?w=800" alt="Серебристая ёлка" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 05 · Ёлка по Васту</div>
+      <h2>Северо-западный сектор</h2>
+      <div class="highlight">
+        <p><strong>Только искусственная ёлка</strong></p>
+        <p>Серебристого цвета</p>
+      </div>
+      <p>Северо-запад — зона движения и перемен. Здесь живая ёлка не рекомендуется, но искусственная серебристая ёлка гармонично впишется в пространство.</p>
     </div>
-    <div class="image-column">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Vasily_Rozanov.jpg/400px-Vasily_Rozanov.jpg" alt="Розанов">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Andrey_Shishkin._Eve_of_the_New_Year.jpg/400px-Andrey_Shishkin._Eve_of_the_New_Year.jpg" alt="Славяне">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg/400px-Peter_the_Great_by_Paul_Delaroche_%281837%29.jpg" alt="Петр I">
-        <img src="https://images.unsplash.com/photo-1544541300-6d0739a2a01f?auto=format&fit=crop&w=400&q=80" alt="Щелкунчик">
-    </div>
-</div>
+  </div>
+</section>
 
-<!-- СЛАЙД 6 -->
-<div class="slide slide-large">
-    <div class="text-column">
-        <div class="ram-logo">RAMI ACADEMY</div>
-        <h2>Западный сектор</h2>
-        <ul class="bullet-list">
-            <li>Форма ели - конус</li>
-            <li>Отсекает негатив зон оттока</li>
-            <li>Ель подобна пирамидам</li>
+<!-- Слайд 6: Зоны притока -->
+<section class="slide vasta-slide" id="slide6">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 06 · Ёлка по Васту</div>
+      <h2>Зоны притока</h2>
+      <p style="font-size: 22px; max-width: 900px; margin: 30px auto;">На севере, северо-востоке и востоке ёлка не желательна — это зоны притока энергии. Здесь лучше использовать новогодние украшения без живой или искусственной ёлки.</p>
+      <div class="two-col" style="max-width: 800px; margin: 40px auto 0;">
+        <div>
+          <h3>❌ Не ставить ёлку</h3>
+          <ul>
+            <li>Север</li>
+            <li>Северо-восток</li>
+            <li>Восток</li>
+          </ul>
+        </div>
+        <div>
+          <h3>✅ Использовать декор</h3>
+          <ul>
+            <li>Гирлянды</li>
+            <li>Венки</li>
+            <li>Свечи</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 7: На кухне творится Волшебство -->
+<section class="slide kitchen-slide" id="slide7">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800" alt="Кухня" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 07 · Кухня</div>
+      <h2>На кухне творится Волшебство!</h2>
+      <p class="quote">Женщина молится руками! Служение хозяйки происходит на кухне.</p>
+      <ul>
+        <li>Перемешиваем еду в кастрюле</li>
+        <li>Замешиваем тесто в чистой одежде</li>
+        <li>В хорошем настроении</li>
+        <li>С молитвами или наговорами (шепотками)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 8: Васту правила на кухне -->
+<section class="slide kitchen-slide" id="slide8">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 08 · Кухня</div>
+      <h2>Васту правила на кухне!</h2>
+      <p><strong>За кухню отвечает Марс!</strong></p>
+      <ul>
+        <li><strong>Юго-восток</strong> — лучшее положение кухни</li>
+        <li><strong>Северо-запад</strong> — забота, мягкость</li>
+        <li><strong>Восток</strong> — много мужской энергии</li>
+        <li><strong>Северо-восток</strong> — должна быть вегетарианской</li>
+        <li><strong>Юг</strong> — двойное влияние Марса, острая пища</li>
+        <li><strong>Запад</strong> — аскетизм</li>
+        <li><strong>Север</strong> — не благоприятно</li>
+        <li><strong>Юго-запад</strong> — худшее положение</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800" alt="Правила кухни" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 9: На кухне творится Волшебство 2 -->
+<section class="slide kitchen-slide" id="slide9">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 09 · Кухня</div>
+      <h2>На кухне творится Волшебство!</h2>
+      <div class="highlight" style="max-width: 800px; margin: 30px auto;">
+        <p>✦ Замешиваем, закручиваем, закладываем намерение на Новый Год!</p>
+        <p>✦ На кухне может быть только хозяйка</p>
+        <p>✦ Заряжаем еду энергией здоровья, энергией процветания!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 10: Лучший подарок любимому -->
+<section class="slide" id="slide10">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 10 · Подарки</div>
+      <h2>Лучший подарок любимому</h2>
+      <p style="font-size: 22px;">Как Вы выбираете подарок?</p>
+      <div class="two-col" style="max-width: 900px; margin: 40px auto 0;">
+        <ul>
+          <li>Что подарить? У него всё есть.</li>
+          <li>Нет времени, много дел.</li>
         </ul>
-    </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?auto=format&fit=crop&w=800&q=80" alt="Синяя ель">
-    </div>
-</div>
-
-<!-- СЛАЙД 7 -->
-<div class="slide slide-large">
-    <div class="text-column">
-        <div class="ram-logo">RAMI ACADEMY</div>
-        <h2>Южный сектор</h2>
-        <ul class="bullet-list">
-            <li>Форма ели - конус</li>
-            <li>Отсекает негатив зон оттока</li>
-            <li>Ель подобна пирамидам</li>
+        <ul>
+          <li>Может не понравиться?</li>
+          <li>Нет денег</li>
         </ul>
+      </div>
     </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=800&q=80" alt="Красная ель">
-    </div>
-</div>
+  </div>
+</section>
 
-<!-- СЛАЙД 8 -->
-<div class="slide slide-large">
-    <div class="text-column">
-        <div class="ram-logo">RAMI ACADEMY</div>
-        <h2>Юго-западный сектор</h2>
-        <ul class="bullet-list">
-            <li>Форма ели - конус</li>
-            <li>Отсекает негатив зон оттока</li>
-            <li>Ель подобна пирамидам</li>
-        </ul>
+<!-- Слайд 11: Планируем покупку заранее -->
+<section class="slide" id="slide11">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=800" alt="Планирование подарка" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 11 · Подарки</div>
+      <h2>Планируем покупку заранее</h2>
+      <p style="font-size: 20px;"><strong>Минимум за месяц до Нового года!</strong></p>
+      <div class="highlight">
+        <p><strong>Ритуал выбора подарка:</strong></p>
+        <p>1. Отписать проблему «Покупка подарка маме на Новый год»</p>
+        <p>2. Описать маму, её качества, как Вы к ней относитесь, что она любит, её отношение к Вашему подарку</p>
+        <p>3. Положить записи в северо-западный сектор</p>
+      </div>
     </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Уютный дом">
-    </div>
-</div>
+  </div>
+</section>
 
-<!-- СЛАЙД 9 -->
-<div class="slide slide-large">
-    <div class="text-column">
-        <div class="ram-logo">RAMI ACADEMY</div>
-        <h2>Юго-восточный сектор</h2>
-        <ul class="bullet-list">
-            <li>Форма ели - конус</li>
-            <li>Отсекает негатив зон оттока</li>
-            <li>Ель подобна пирамидам</li>
-        </ul>
+<!-- Слайд 12: Овен - введение -->
+<section class="slide zodiac-slide-aries" id="slide12">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=800" alt="Овен" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 12 · Овен ♈</div>
+      <div class="zodiac-title">Овен</div>
+      <p>Для Овнов крайне благоприятно взаимодействие с водой, в ванной. Овен отдыхает, замедляется.</p>
+      <div class="highlight">
+        <p>Подарите ему мягкое банное полотенце — Овен будет в восторге.</p>
+      </div>
     </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=800&q=80" alt="Золотая ель">
-    </div>
-</div>
+  </div>
+</section>
 
-<!-- СЛАЙД 10 -->
-<div class="slide slide-large">
-    <div class="text-column">
-        <div class="ram-logo">RAMI ACADEMY</div>
-        <h2>Северо-западный сектор</h2>
-        <ul class="bullet-list">
-            <li>Ель на северо-западе искусственная, серебристая</li>
-        </ul>
+<!-- Слайд 13: Овен - продолжение -->
+<section class="slide zodiac-slide-aries" id="slide13">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 13 · Овен ♈</div>
+      <h2>Дом и семья для Овна</h2>
+      <p>Рак, как хозяин 4 дома Овнов, дает Овнам состояние счастья от объединения семьи, общения, заботы о каждом, приходящем в дом.</p>
+      <ul>
+        <li>Хорошо чаще принимать гостей</li>
+        <li>Готовить угощения и подарки</li>
+        <li>Создавать уют, места объединения и заботы</li>
+        <li>Гнездование и милые акценты — изюминка хозяина дома</li>
+      </ul>
     </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80" alt="Серебристая ель">
-    </div>
-</div>
+    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800" alt="Уютный дом" class="slide-image">
+  </div>
+</section>
 
-<!-- СЛАЙД 11 -->
-<div class="slide slide-large">
-    <div class="text-column">
-        <div class="ram-logo">RAMI ACADEMY</div>
-        <h2>Зоны притока</h2>
-        <ul class="bullet-list">
-            <li>На севере, северо-востоке и востоке ель не желательны</li>
-            <li>Можно использовать новогодние украшения</li>
-        </ul>
+<!-- Слайд 14: Овен - подарки -->
+<section class="slide zodiac-slide-aries" id="slide14">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 14 · Овен ♈</div>
+      <h2>Идеи подарков для Овна</h2>
+      <ul class="gift-list">
+        <li><strong>Набор «Домашний спа-день»</strong> полотенце + халат + шапочка с ушками — для ребёнка-Овна вода ресурс, а тактильный комфорт — прямой путь к расслаблению</li>
+        <li><strong>Мягкое банное полотенце из египетского хлопка</strong> плотное, но воздушное, «обнимает» после душа и работает как микро-ритуал замедления</li>
+        <li><strong>Аромадиффузор с комплектом масел «Уютный дом»</strong> лаванда, ваниль, кедр — создаёт атмосферу «места силы» в гостиной</li>
+        <li><strong>Набор для приёма гостей</strong> льняная скатерть + салфетки + сервировочные кольца — подчёркивает «изюминку» дома</li>
+        <li><strong>Банный халат премиум-класса</strong> из 100% хлопка с именной вышивкой — персональный ритуал, ощущение принадлежности и статуса хозяина дома</li>
+      </ul>
     </div>
-    <div class="image-column">
-        <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Новогодний декор">
+  </div>
+</section>
+
+<!-- Слайд 15: Телец - введение -->
+<section class="slide zodiac-slide-taurus" id="slide15">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800" alt="Телец" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 15 · Телец ♉</div>
+      <div class="zodiac-title">Телец</div>
+      <p>Для Тельцов важны запасы. Только самое лучшее, изысканное и эксклюзивное будет радовать и удовлетворять Тельцов.</p>
+      <div class="highlight">
+        <p>Подарите ему дорогое оливковое масло, но обязательно в красивой упаковке — Телец любит эстетику.</p>
+      </div>
     </div>
-</div>
+  </div>
+</section>
+
+<!-- Слайд 16: Телец - продолжение -->
+<section class="slide zodiac-slide-taurus" id="slide16">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 16 · Телец ♉</div>
+      <h2>Новые вещи и детский мир</h2>
+      <p>Тельцы катастрофически не выносят всё бывшее в употреблении, поэтому в интерьере должны быть новые любимые вещи надолго.</p>
+      <ul>
+        <li>Приобретение новых вещей подпитывает Тельцов</li>
+        <li>Дом внутреннего счастья (5 знак) символизирует детская комната</li>
+        <li>Если не нашли подарок для Тельца — подарите подарок его ребёнку</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800" alt="Творчество" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 17: Телец - подарки -->
+<section class="slide zodiac-slide-taurus" id="slide17">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 17 · Телец ♉</div>
+      <h2>Идеи подарков для Тельца</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для творчества «Юный художник» в премиальном кейсе</strong> профессиональные акварельные краски, кисти из ворса колонка, скетчбук — для Тельца важно качество материалов</li>
+        <li><strong>Электрический мини-холодильник</strong> поддерживает идеальную температуру и выглядит как стильный элемент интерьера</li>
+        <li><strong>Набор посуды из костяного фарфора</strong> сервиз на 2 персоны — изысканная, тонкая, но прочная посуда для особых случаев</li>
+        <li><strong>Эргономичное кресло для творческого уголка</strong> велюр, высокая спинка, поддержка поясницы — эстетика и комфорт</li>
+        <li><strong>Графический планшет с экраном и пером</strong> «по последнему слову техники» для творческого уголка — качество сборки и точность работы</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 18: Близнец - введение -->
+<section class="slide zodiac-slide-gemini" id="slide18">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800" alt="Близнец" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 18 · Близнец ♊</div>
+      <div class="zodiac-title">Близнец</div>
+      <p>Для Близнецов важен порядок, структура, система.</p>
+      <div class="highlight">
+        <p>Подарите ему ежедневник, скетчбук, множество наклеек и маркеров, штампы, краски, ножницы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 19: Близнец - продолжение -->
+<section class="slide zodiac-slide-gemini" id="slide19">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 19 · Близнец ♊</div>
+      <h2>Воздух и порядок</h2>
+      <ul>
+        <li>Близнец любит читать — подарите ему книгу</li>
+        <li>Упорядочение всего и вся — то, что питает Близнеца</li>
+        <li>Для Близнеца важен воздух — хорошо регулярно проветривать помещение</li>
+        <li>Дома хорошо иметь очистители воздуха или установить бризер</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800" alt="Книги" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 20: Близнец - подарки -->
+<section class="slide zodiac-slide-gemini" id="slide20">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 20 · Близнец ♊</div>
+      <h2>Идеи подарков для Близнеца</h2>
+      <ul class="gift-list">
+        <li><strong>Компактный письменный стол с системой хранения</strong> и регулируемой высотой — продуманная зона с ящиками под канцелярию и полкой для книг</li>
+        <li><strong>Настольная лампа с регулируемой яркостью и цветовой температурой</strong> (3000–5000 К) — позволяет менять свет от тёплого до холодного</li>
+        <li><strong>Набор органайзеров для гардероба</strong> кофры, разделители, вешалки с маркировкой — систематизация хранения</li>
+        <li><strong>Компактный очиститель воздуха с HEPA-фильтром</strong> и индикацией качества воздуха — удаляет пыль, аллергены и запахи</li>
+        <li><strong>Электронная книга с экраном E Ink Carta</strong> и подсветкой с регулировкой цветовой температуры — библиотека как место силы</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 21: Рак - введение -->
+<section class="slide zodiac-slide-cancer" id="slide21">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?w=800" alt="Рак" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 21 · Рак ♋</div>
+      <div class="zodiac-title">Рак</div>
+      <p>В доме Рака должно хорошо пахнуть — натуральными маслами, аромапалочками, выпечкой, «свежестью и заботой о домочадцах».</p>
+      <div class="highlight">
+        <p>Подарите ему аромадиффузер с комплектом эфирных масел.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 22: Рак - продолжение -->
+<section class="slide zodiac-slide-cancer" id="slide22">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 22 · Рак ♋</div>
+      <h2>Место уединения и творчества</h2>
+      <ul>
+        <li>Место уединения для двоих — место силы в доме для Рака</li>
+        <li>Там, где двое могут общаться и проявлять любовь и заботу друг о друге</li>
+        <li>Подарите Раку парный подарок: для него и для неё</li>
+        <li>Раку обязательно иметь если не комнату, то хотя бы уголок для творчества</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Уют" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 23: Рак - подарки -->
+<section class="slide zodiac-slide-cancer" id="slide23">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 23 · Рак ♋</div>
+      <h2>Идеи подарков для Рака</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для создания «семейного солнышка»</strong> для ребёнка-Рака — раскрасить заготовку, добавить блёстки, повесить на видное место</li>
+        <li><strong>Аромадиффузор с комплектом эфирных масел</strong> лаванда, ваниль, цитрус и палочками из ротанга — дом должен «хорошо пахнуть»</li>
+        <li><strong>Увлажнитель воздуха с функцией ароматизации</strong> и ночным режимом — питает дом и создаёт ощущение, что сюда хочется возвращаться</li>
+        <li><strong>Набор для мини-пекарни</strong> формы для выпечки, силиконовый коврик, кондитерский мешок и книга рецептов — готовка как уютный ритуал</li>
+        <li><strong>Кресло-кокон с мягкой подушкой и пледом из альпаки</strong> — «место уединения для двоих» или личный уголок, где Рак может замедлиться</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 24: Лев - введение -->
+<section class="slide zodiac-slide-leo" id="slide24">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800" alt="Лев" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 24 · Лев ♌</div>
+      <div class="zodiac-title">Лев</div>
+      <p>Спальня — место уединения, одиночества, тайны, именно там он наконец может быть самим собой.</p>
+      <div class="highlight">
+        <p>Для Львов придётся раскошелиться — подарите ему комплект премиального постельного белья, он оценит.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 25: Лев - продолжение -->
+<section class="slide zodiac-slide-leo" id="slide25">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 25 · Лев ♌</div>
+      <h2>Тайное и скрытное</h2>
+      <p>Лев любит всё скрытное и тайное.</p>
+      <div class="highlight">
+        <p>Лучшим подарком для него будет стильный сейф.</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800" alt="Сейф" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 26: Лев - подарки -->
+<section class="slide zodiac-slide-leo" id="slide26">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 26 · Лев ♌</div>
+      <h2>Идеи подарков для Льва</h2>
+      <ul class="gift-list">
+        <li><strong>Мини-сейф с кодовым замком в виде сундука с сокровищами</strong> для ребёнка-Льва — личное тайное место для секретов и «сокровищ»</li>
+        <li><strong>Настольная лампа-ночник в стиле «арт-деко»</strong> с регулируемой яркостью и тёплым светом — подчёркивает статус спальни</li>
+        <li><strong>Комплект постельного белья из премиального сатина</strong> (плотность 300 ТС) в глубоких «ночных» оттенках — изумрудный, графит, бордо</li>
+        <li><strong>Компактный настенный сейф с электронным замком</strong> и креплением в нише — для «тайного места», известного только Льву</li>
+        <li><strong>Кресло-релакс с обивкой из велюра или экокожи</strong> в акцентном цвете — «трон» для уединения в спальне</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 27: Дева - введение -->
+<section class="slide zodiac-slide-virgo" id="slide27">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800" alt="Дева" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 27 · Дева ♍</div>
+      <div class="zodiac-title">Дева</div>
+      <p>Деву вдохновляет всё то, к чему она приложила руку.</p>
+      <div class="highlight">
+        <p>Подарите ей стильный органайзер из дерева или комплект менажниц для сервировки стола.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 28: Дева - продолжение -->
+<section class="slide zodiac-slide-virgo" id="slide28">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 28 · Дева ♍</div>
+      <h2>Трансформация пространства</h2>
+      <ul>
+        <li>Трансформация пространства, сочетание цветов, яркие акценты, стиль — всё это вдохновляет Деву</li>
+        <li>Перестановка мебели, смена штор, подбор подушек — эмоционально значимые вещи для Дев</li>
+      </ul>
+      <div class="highlight">
+        <p>Подарите им подушки, подходящие по стилю — Дева будет довольна.</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800" alt="Интерьер" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 29: Дева - подарки -->
+<section class="slide zodiac-slide-virgo" id="slide29">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 29 · Дева ♍</div>
+      <h2>Идеи подарков для Девы</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для создания персональной коллекции «Мой первый гербарий»</strong> для ребёнка-Девы — альбом, пресс для сушки, этикетки, лупа</li>
+        <li><strong>Комплект декоративных подушек в контрастных оттенках</strong> с акцентной стёжкой (2 шт., 45×45 см) — мгновенно обновляет вид комнаты</li>
+        <li><strong>Настольная витрина-куб с LED-подсветкой</strong> для мини-коллекции — монеты, значки, минералы, фигурки</li>
+        <li><strong>Компактный органайзер-лоток для рабочего стола</strong> с отделениями под грамоты, визитки и памятные записки</li>
+        <li><strong>Комплект для трансформации зоны окна</strong> — римские шторы + карниз с электроприводом и пультом</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 30: Весы - введение -->
+<section class="slide zodiac-slide-libra" id="slide30">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Весы" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 30 · Весы ♎</div>
+      <div class="zodiac-title">Весы</div>
+      <p>Для Весов очень важны эмоционально значимые вещи, особенно переданные по наследству или напоминающие близкого человека.</p>
+      <div class="highlight">
+        <p>Подарите им фотоальбом — это может быть солидная книга для фото или готовая фотокнига, посвящённая событиям прошедшего года.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 31: Весы - продолжение -->
+<section class="slide zodiac-slide-libra" id="slide31">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 31 · Весы ♎</div>
+      <h2>Сдержанность и кабинет</h2>
+      <ul>
+        <li>Для Весов свойственна сдержанность и удобство</li>
+        <li>Весы очень ценят чистоту и порядок</li>
+        <li>Весам обязательно иметь в доме кабинет</li>
+        <li>Кабинет хорошо поддерживать в сатурианском стиле — дизайн Dark Academia</li>
+      </ul>
+      <div class="highlight">
+        <p>Лампа задаёт атмосферу «кабинета в сатурианском стиле» — классика, добротность, традиции.</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1481627834876-b7825c85cd64?w=800" alt="Кабинет" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 32: Весы - подарки -->
+<section class="slide zodiac-slide-libra" id="slide32">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 32 · Весы ♎</div>
+      <h2>Идеи подарков для Весов</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для творчества «Арт-мастерская»</strong> для ребёнка-Весов — акварель, скетчбук, кисти, палитры</li>
+        <li><strong>Стильный органайзер-кабинет в миниатюре</strong> в стиле Dark Academia — латунные детали, тёмное дерево, патина</li>
+        <li><strong>Книга-альбом по искусству или архитектуре</strong> в твёрдом переплёте — «долговременная вещь», которая может стать семейной реликвией</li>
+        <li><strong>Винтажная брошь или подвеска</strong> (серебро, эмаль, стиль ар-деко) как намёк на антиквариат — вещь с историей</li>
+        <li><strong>Настольная лампа в стиле Dark Academia</strong> (латунь, тёмный текстиль, ретро-паттерн) — элемент «места силы»</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 33: Скорпион - введение -->
+<section class="slide zodiac-slide-scorpio" id="slide33">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800" alt="Скорпион" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 33 · Скорпион ♏</div>
+      <div class="zodiac-title">Скорпион</div>
+      <p>Скорпионы большие модники, он вдохновляется идеями, подсмотренными у друзей, в модных журналах, на выставках.</p>
+      <div class="highlight">
+        <p>Подарите ему книгу про моду или дизайн — увесистую, глянцевую, с интересной историей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 34: Скорпион - продолжение -->
+<section class="slide zodiac-slide-scorpio" id="slide34">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 34 · Скорпион ♏</div>
+      <h2>Насмотренность и минимализм</h2>
+      <ul>
+        <li>Скорпион вдохновляется идеями, подсмотренными у друзей, в модных журналах, на выставках</li>
+        <li>Делает свой дом креативным и современным</li>
+        <li>Насмотренность очень важна для Скорпиона</li>
+        <li>Может одновременно выбирать яркие, смелые интерьеры и стремиться к лаконичности и минимализму</li>
+      </ul>
+      <div class="highlight">
+        <p>Подарите ему модную вазу для «дофаминового интерьера».</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800" alt="Ваза" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 35: Скорпион - подарки -->
+<section class="slide zodiac-slide-scorpio" id="slide35">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 35 · Скорпион ♏</div>
+      <h2>Идеи подарков для Скорпиона</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для создания «семейной капсулы времени»</strong> для ребёнка-Скорпиона — коробка, карточки «Что я люблю», конверт «Письмо в будущее», наклейки</li>
+        <li><strong>Настольная игра с акцентом на стратегию и психологию</strong> («Кодовые имена», «Диксит» или «Эволюция») — развивает наблюдательность</li>
+        <li><strong>Мини-набор для выращивания растения в стеклянном флорариуме</strong> с семенами, грунтом, мини-лопаткой и инструкцией</li>
+        <li><strong>Блокнот-скетчбук в твёрдом переплёте</strong> с графичным паттерном и набор линеров — поле для фиксации впечатлений</li>
+        <li><strong>Умная метеостанция с минималистичным дисплеем</strong> (температура, влажность, давление, прогноз погоды) — лаконичный дизайн и функциональность</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 36: Стрелец - введение -->
+<section class="slide zodiac-slide-sagittarius" id="slide36">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=800" alt="Стрелец" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 36 · Стрелец ♐</div>
+      <div class="zodiac-title">Стрелец</div>
+      <p>Стрельцы любят разводить комнатные растения, создание настроения и живое пространство вдохновляет их.</p>
+      <div class="highlight">
+        <p>Подарите ему горшечный цветок, икебану или красивое кашпо.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 37: Стрелец - продолжение -->
+<section class="slide zodiac-slide-sagittarius" id="slide37">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 37 · Стрелец ♐</div>
+      <h2>Энергия благости и текстиль</h2>
+      <ul>
+        <li>Стрелец привносит энергию благости, когда заботится о доме</li>
+        <li>Создаёт уют, внося улучшение в пространство дома</li>
+        <li>Создание настроения при помощи текстиля, зонирования пространства — всё это хорошо удаётся Стрельцу</li>
+      </ul>
+      <div class="highlight">
+        <p>Подарите ему стильные подушки и покрывало.</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800" alt="Текстиль" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 38: Стрелец - подарки -->
+<section class="slide zodiac-slide-sagittarius" id="slide38">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 38 · Стрелец ♐</div>
+      <h2>Идеи подарков для Стрельца</h2>
+      <ul class="gift-list">
+        <li><strong>Набор «Мини-огород на подоконнике»</strong> для ребёнка-Стрельца — горшочки, грунт, семена пряных трав и овощей, наклейки-маркеры</li>
+        <li><strong>Плед-трансформер</strong> (плед + пончо + накидка) из приятной ткани в спокойной палитре — многофункциональность</li>
+        <li><strong>Набор для создания мобильного зонирования</strong> лёгкие текстильные перегородки/ширмы + крепления без сверления</li>
+        <li><strong>Набор кашпо в едином стиле</strong> (3–5 штук) для создания мини-композиции из комнатных растений</li>
+        <li><strong>Складной многофункциональный модуль</strong> (стол-трансформер или откидная консоль + табурет) — «дом-трансформер»</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 39: Козерог - введение -->
+<section class="slide zodiac-slide-capricorn" id="slide39">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Козерог" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 39 · Козерог ♑</div>
+      <div class="zodiac-title">Козерог</div>
+      <p>Куда девать Козерогу очень много энергии, силы и энергии? Конечно, в спорт.</p>
+      <div class="highlight">
+        <p>Подарите ему гантели, бутылочку для воды, набор резинок, коврик для йоги или всё сразу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 40: Козерог - продолжение -->
+<section class="slide zodiac-slide-capricorn" id="slide40">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 40 · Козерог ♑</div>
+      <h2>Ремонт и дача</h2>
+      <ul>
+        <li>Очень хорошо Козерогу заняться ремонтом</li>
+        <li>И, когда ремонт будет окончен, начать новый ремонт</li>
+        <li>Козерог должен быть всегда занят</li>
+        <li>Дача — место приложения его энергии</li>
+        <li>«Купили дачу отдыхать, но дача требует пахать»</li>
+      </ul>
+      <div class="highlight">
+        <p>Стихия для Козерога — постоянное движение.</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800" alt="Инструменты" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 41: Козерог - подарки -->
+<section class="slide zodiac-slide-capricorn" id="slide41">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 41 · Козерог ♑</div>
+      <h2>Идеи подарков для Козерога</h2>
+      <ul class="gift-list">
+        <li><strong>Набор юного мастера</strong> для ребёнка-Козерога — молоток, отвёртки, гаечные ключи в мини-формате, доска для сверления</li>
+        <li><strong>Абонемент на 8–12 тренировок в зал</strong> с функциональной нагрузкой, кроссфитом или единоборствами</li>
+        <li><strong>Набор для мелкого ремонта и поддержания порядка в доме</strong> мультитул, органайзер для крепежа, рулетка, уровень</li>
+        <li><strong>Подарочный сертификат на благоустройство дачного участка</strong> (садовые инструменты, декор, расходники) либо на мастер-класс по ландшафтному дизайну</li>
+        <li><strong>Компактный складной тренажёр для дома</strong> (турник-брусья-пресс в одном модуле) или велотренажёр начального уровня</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 42: Водолей - введение -->
+<section class="slide zodiac-slide-aquarius" id="slide42">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800" alt="Водолей" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 42 · Водолей ♒</div>
+      <div class="zodiac-title">Водолей</div>
+      <p>Водолеи сладкоежки и любят запасы.</p>
+      <div class="highlight">
+        <p>Подарите им набор полезных сладостей — это может быть мёд, орехи, сухофрукты, возможно даже сделанные своими руками.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 43: Водолей - продолжение -->
+<section class="slide zodiac-slide-aquarius" id="slide43">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 43 · Водолей ♒</div>
+      <h2>Творчество и вдохновение</h2>
+      <p>Вместе с тем, всё, что касается творчества, вдохновения, эстетики очень важно для Водолея.</p>
+      <div class="highlight">
+        <p>Подарите им сертификат на любой мастер-класс, например гончарного искусства.</p>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=800" alt="Творчество" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 44: Водолей - подарки -->
+<section class="slide zodiac-slide-aquarius" id="slide44">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 44 · Водолей ♒</div>
+      <h2>Идеи подарков для Водолея</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для мини-огорода на подоконнике</strong> для ребёнка-Водолея + декоративная LED-подсветка для растений — творчество, эстетика и запасы</li>
+        <li><strong>Набор премиальных сладостей в стильной упаковке</strong> (шоколад ручной работы, пастила, мармелад, орехи в глазури) + настольная лампа с регулируемой яркостью</li>
+        <li><strong>Подарочный сертификат на мастер-класс</strong> по творческому направлению (керамика, флористика, каллиграфия, создание аромасвечей) либо на семейную фотосессию</li>
+        <li><strong>Набор «Домашний запас»</strong> герметичные контейнеры для круп и сыпучих продуктов в едином стиле + органайзер для хранения инструментов</li>
+        <li><strong>Сертификат на покупку массивной, основательной мебели</strong> (обеденный стол из массива дерева или книжный шкаф) либо на изготовление мебели по индивидуальному проекту</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 45: Рыбы - введение -->
+<section class="slide zodiac-slide-pisces" id="slide45">
+  <div class="slide-content">
+    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Рыбы" class="slide-image">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 45 · Рыбы ♓</div>
+      <div class="zodiac-title">Рыбы</div>
+      <p>Рыбы ценят общение, место объединения и общения семьи.</p>
+      <div class="highlight">
+        <p>Подарите им кинопроектор — можно собрать родных в длинные праздники и посмотреть новогодний фильм или устроить просмотр старых фотографий и домашних видео.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 46: Рыбы - продолжение -->
+<section class="slide zodiac-slide-pisces" id="slide46">
+  <div class="slide-content">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 46 · Рыбы ♓</div>
+      <h2>Служение и осознанность</h2>
+      <ul>
+        <li>Рыбы — знак служения, брахманы (священнослужители, учителя, юристы)</li>
+        <li>Им важно окружить себя комфортом</li>
+        <li>Рыбам важно жить осознанно, меньше витать в облаках, собственных иллюзиях</li>
+        <li>Лагнеша Юпитер отвечает за северо-восток</li>
+        <li>«Жизнь в розовых очках», фантазии превращает энергию Юпитера в Кету</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800" alt="Медитация" class="slide-image">
+  </div>
+</section>
+
+<!-- Слайд 47: Рыбы - подарки -->
+<section class="slide zodiac-slide-pisces" id="slide47">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 47 · Рыбы ♓</div>
+      <h2>Идеи подарков для Рыб</h2>
+      <ul class="gift-list">
+        <li><strong>Набор для создания «уголка мечтателя»</strong> для ребёнка-Рыбы — плед-кокон, гирлянда с тёплым светом, набор для рисования акварелью, блокнот-дневник, ароматическая свеча</li>
+        <li><strong>Сертификат на день в загородном отеле</strong> с панорамными окнами, видом на природу и спа-процедурами — огромные открытые пространства, воздух, свет</li>
+        <li><strong>Настольная композиция для северо-восточного сектора дома</strong> (мини-алтарь или «уголок гармонии»: статуэтка, свеча, чаша для воды, камни, ароматическая палочка)</li>
+        <li><strong>Набор для осознанных практик</strong> (подушка для медитации, дневник саморефлексии, книга по работе с эмоциями) — инструменты для работы с фантазиями</li>
+        <li><strong>Панорамный бинокль премиум-класса либо телескоп</strong> начального уровня + сертификат на экскурсию в обсерваторию — смотреть дальше, видеть масштаб</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 48: Подарки упаковка -->
+<section class="slide" id="slide48">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="slide-number">Слайд 48 · Упаковка</div>
+      <h2>Подарки. Упаковка</h2>
+      <p style="font-size: 22px;">Волшебство начинается с деталей. Красивая упаковка — это часть ритуала дарения, которая создаёт настроение и предвкушение чуда.</p>
+      <div class="sparkle">✦ ✦ ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- Слайд 49: Благодарю -->
+<section class="slide final-slide" id="slide49">
+  <div class="slide-content full-width">
+    <div class="slide-text">
+      <div class="sparkle">✦ ✦ ✦</div>
+      <h1>БЛАГОДАРЮ</h1>
+      <p>за внимание!</p>
+      <div class="sparkle">✦ ✦ ✦</div>
+      <p style="font-size: 18px; margin-top: 40px; color: #d4af37;">Чудеса под ёлкой, подарки и новогодние ритуалы 2027</p>
+    </div>
+  </div>
+</section>
+
+<nav class="nav-dots">
+  <a href="#slide1" title="Западный сектор"></a>
+  <a href="#slide2" title="Южный сектор"></a>
+  <a href="#slide3" title="Юго-западный сектор"></a>
+  <a href="#slide4" title="Юго-восточный сектор"></a>
+  <a href="#slide5" title="Северо-западный сектор"></a>
+  <a href="#slide6" title="Зоны притока"></a>
+  <a href="#slide7" title="Кухня 1"></a>
+  <a href="#slide8" title="Кухня 2"></a>
+  <a href="#slide9" title="Кухня 3"></a>
+  <a href="#slide10" title="Подарки вопросы"></a>
+  <a href="#slide11" title="Ритуал выбора"></a>
+  <a href="#slide12" title="Овен 1"></a>
+  <a href="#slide13" title="Овен 2"></a>
+  <a href="#slide14" title="Овен 3"></a>
+  <a href="#slide15" title="Телец 1"></a>
+  <a href="#slide16" title="Телец 2"></a>
+  <a href="#slide17" title="Телец 3"></a>
+  <a href="#slide18" title="Близнец 1"></a>
+  <a href="#slide19" title="Близнец 2"></a>
+  <a href="#slide20" title="Близнец 3"></a>
+  <a href="#slide21" title="Рак 1"></a>
+  <a href="#slide22" title="Рак 2"></a>
+  <a href="#slide23" title="Рак 3"></a>
+  <a href="#slide24" title="Лев 1"></a>
+  <a href="#slide25" title="Лев 2"></a>
+  <a href="#slide26" title="Лев 3"></a>
+  <a href="#slide27" title="Дева 1"></a>
+  <a href="#slide28" title="Дева 2"></a>
+  <a href="#slide29" title="Дева 3"></a>
+  <a href="#slide30" title="Весы 1"></a>
+  <a href="#slide31" title="Весы 2"></a>
+  <a href="#slide32" title="Весы 3"></a>
+  <a href="#slide33" title="Скорпион 1"></a>
+  <a href="#slide34" title="Скорпион 2"></a>
+  <a href="#slide35" title="Скорпион 3"></a>
+  <a href="#slide36" title="Стрелец 1"></a>
+  <a href="#slide37" title="Стрелец 2"></a>
+  <a href="#slide38" title="Стрелец 3"></a>
+  <a href="#slide39" title="Козерог 1"></a>
+  <a href="#slide40" title="Козерог 2"></a>
+  <a href="#slide41" title="Козерог 3"></a>
+  <a href="#slide42" title="Водолей 1"></a>
+  <a href="#slide43" title="Водолей 2"></a>
+  <a href="#slide44" title="Водолей 3"></a>
+  <a href="#slide45" title="Рыбы 1"></a>
+  <a href="#slide46" title="Рыбы 2"></a>
+  <a href="#slide47" title="Рыбы 3"></a>
+  <a href="#slide48" title="Упаковка"></a>
+  <a href="#slide49" title="Благодарю"></a>
+</nav>
 
 </body>
 </html>
